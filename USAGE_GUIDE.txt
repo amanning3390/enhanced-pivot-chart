@@ -1,0 +1,596 @@
+================================================================================
+                    ENHANCED PIVOT CHART SYSTEM - USAGE GUIDE
+================================================================================
+
+OVERVIEW
+--------
+The Enhanced Pivot Chart System is a professional-grade financial charting tool
+that generates comprehensive technical analysis charts with multiple indicators,
+pivot levels, and professional styling. It supports multiple export formats and
+provides both command-line and programmatic interfaces.
+
+FEATURES
+--------
+✓ Multiple technical indicators (Bollinger Bands, Stochastic, Moving Averages)
+✓ Professional themes (Dark, Light, Classic)
+✓ Multiple export formats (PNG, SVG, PDF)
+✓ Configurable panel layouts
+✓ Market statistics headers
+✓ Pivot level annotations with interaction markers
+✓ Volume analysis with directional coloring
+✓ Comprehensive legends and indicator information
+✓ Configuration file support
+✓ Legacy compatibility mode
+
+================================================================================
+                                INSTALLATION
+================================================================================
+
+SYSTEM REQUIREMENTS
+-------------------
+- Python 3.8 or higher
+- Linux/macOS/Windows
+- Internet connection (for fetching market data)
+
+STEP 1: SET UP VIRTUAL ENVIRONMENT
+-----------------------------------
+# Create virtual environment
+python3 -m venv chart_env
+
+# Activate virtual environment
+# On Linux/macOS:
+source chart_env/bin/activate
+# On Windows:
+chart_env\Scripts\activate
+
+STEP 2: INSTALL DEPENDENCIES
+-----------------------------
+pip install numpy pandas matplotlib requests pytz
+
+STEP 3: VERIFY INSTALLATION
+----------------------------
+python3 eth_pivot_map.py --help
+
+================================================================================
+                              BASIC USAGE
+================================================================================
+
+QUICK START
+-----------
+# Generate ETH/USDT chart with default settings (last 180 days)
+python3 eth_pivot_map.py
+
+# Generate chart for specific pair and timeframe
+python3 eth_pivot_map.py --pair BTCUSDT --days 90
+
+# Generate chart with all indicators
+python3 eth_pivot_map.py --pair ETHUSDT --days 60
+
+COMMAND LINE OPTIONS
+--------------------
+--pair SYMBOL          Trading pair (e.g., ETHUSDT, BTCUSDT, ADAUSDT)
+--interval MINUTES      Candle interval in minutes (default: 1440 = daily)
+--days NUMBER           Number of days to display (default: 180)
+--tz TIMEZONE           Timezone for display (default: America/Chicago)
+--outfile PATH          Custom output filename
+--theme THEME           Chart theme (professional_dark, light, classic)
+--panels PANELS         Enabled panels (price, volume, rsi, macd, stochastic)
+--export-format FORMAT  Export format (png, svg, pdf)
+--config PATH           Load configuration from JSON file
+--save-config PATH      Save current settings to JSON file
+--legacy                Use original chart generation
+--help                  Show help message
+
+================================================================================
+                              EXAMPLES
+================================================================================
+
+BASIC EXAMPLES
+--------------
+# Default ETH chart
+python3 eth_pivot_map.py
+
+# Bitcoin chart with 30 days
+python3 eth_pivot_map.py --pair BTCUSDT --days 30
+
+# Cardano chart with New York timezone
+python3 eth_pivot_map.py --pair ADAUSDT --tz "America/New_York"
+
+THEME EXAMPLES
+--------------
+# Professional dark theme (default)
+python3 eth_pivot_map.py --pair ETHUSDT --theme professional_dark
+
+# Light theme
+python3 eth_pivot_map.py --pair ETHUSDT --theme light
+
+# Classic theme
+python3 eth_pivot_map.py --pair ETHUSDT --theme classic
+
+PANEL CUSTOMIZATION
+-------------------
+# Price panel only
+python3 eth_pivot_map.py --pair ETHUSDT --panels price
+
+# Price and volume only
+python3 eth_pivot_map.py --pair ETHUSDT --panels price volume
+
+# Price, volume, and RSI
+python3 eth_pivot_map.py --pair ETHUSDT --panels price volume rsi
+
+# All panels (default)
+python3 eth_pivot_map.py --pair ETHUSDT --panels price volume rsi macd stochastic
+
+EXPORT FORMAT EXAMPLES
+----------------------
+# Export as PNG (default)
+python3 eth_pivot_map.py --pair ETHUSDT --export-format png
+
+# Export as SVG (vector graphics)
+python3 eth_pivot_map.py --pair ETHUSDT --export-format svg
+
+# Export as PDF
+python3 eth_pivot_map.py --pair ETHUSDT --export-format pdf
+
+# Custom filename
+python3 eth_pivot_map.py --pair ETHUSDT --outfile my_eth_analysis.png
+
+TIMEZONE EXAMPLES
+-----------------
+# UTC (default)
+python3 eth_pivot_map.py --pair ETHUSDT --tz UTC
+
+# New York time
+python3 eth_pivot_map.py --pair ETHUSDT --tz "America/New_York"
+
+# London time
+python3 eth_pivot_map.py --pair ETHUSDT --tz "Europe/London"
+
+# Tokyo time
+python3 eth_pivot_map.py --pair ETHUSDT --tz "Asia/Tokyo"
+
+# Chicago time
+python3 eth_pivot_map.py --pair ETHUSDT --tz "America/Chicago"
+
+================================================================================
+                          CONFIGURATION FILES
+================================================================================
+
+CREATING A CONFIGURATION FILE
+------------------------------
+# Save current settings to a configuration file
+python3 eth_pivot_map.py --pair ETHUSDT --theme professional_dark --save-config eth_config.json
+
+SAMPLE CONFIGURATION FILE (eth_config.json)
+--------------------------------------------
+{
+  "pair": "ETHUSDT",
+  "interval": 1440,
+  "days": 180,
+  "tz_name": "UTC",
+  "theme": "professional_dark",
+  "enabled_panels": ["price", "volume", "rsi", "macd", "stochastic"],
+  "chart_size": [14, 10],
+  "export_format": "png",
+  "export_quality": 300,
+  "bollinger_period": 20,
+  "bollinger_std": 2.0,
+  "stochastic_k": 14,
+  "stochastic_d": 3,
+  "include_fibonacci_pivots": true
+}
+
+USING CONFIGURATION FILES
+-------------------------
+# Load configuration from file
+python3 eth_pivot_map.py --config eth_config.json
+
+# Override specific settings
+python3 eth_pivot_map.py --config eth_config.json --days 90 --theme light
+
+================================================================================
+                            SUPPORTED PAIRS
+================================================================================
+
+MAJOR CRYPTOCURRENCIES
+----------------------
+ETHUSDT     - Ethereum/Tether
+BTCUSDT     - Bitcoin/Tether
+ADAUSDT     - Cardano/Tether
+DOTUSDT     - Polkadot/Tether
+LINKUSDT    - Chainlink/Tether
+LTCUSDT     - Litecoin/Tether
+XRPUSDT     - Ripple/Tether
+SOLUSDT     - Solana/Tether
+AVAXUSDT    - Avalanche/Tether
+MATICUSDT   - Polygon/Tether
+
+TRADITIONAL PAIRS
+-----------------
+ETHUSD      - Ethereum/USD
+BTCUSD      - Bitcoin/USD
+XRPUSD      - Ripple/USD
+
+Note: The system uses Kraken API, so any valid Kraken trading pair should work.
+Check Kraken's API documentation for the complete list of available pairs.
+
+================================================================================
+                              CHART PANELS
+================================================================================
+
+PRICE PANEL
+-----------
+- Main candlestick/line chart
+- Multiple moving averages (SMA20, SMA50, EMA20)
+- Bollinger Bands with fill area
+- Pivot levels with distinct colors
+- Price annotations and interaction markers
+- Market statistics header
+
+VOLUME PANEL
+------------
+- Volume bars with directional coloring (green=up, red=down)
+- Volume moving average overlay (SMA20)
+- Scientific notation for large numbers
+- Proper scaling and grid
+
+RSI PANEL
+---------
+- RSI(14) oscillator
+- Overbought level (70) - red dashed line
+- Oversold level (30) - green dashed line
+- Midline (50) - gray line
+- 0-100 scale with proper labeling
+
+MACD PANEL
+----------
+- MACD line (12,26)
+- Signal line (9)
+- Histogram bars with directional coloring
+- Zero line reference
+- Proper scaling and legend
+
+STOCHASTIC PANEL
+----------------
+- %K line (14) - faster oscillator
+- %D line (3) - slower, smoothed line
+- Overbought zone (80-100) with background shading
+- Oversold zone (0-20) with background shading
+- Reference lines at 20, 50, 80
+
+================================================================================
+                              THEMES
+================================================================================
+
+PROFESSIONAL_DARK (Default)
+----------------------------
+- Dark background (#1e1e1e)
+- High contrast colors
+- Professional appearance
+- Optimized for screen viewing
+- Reduced eye strain
+
+LIGHT
+-----
+- White background
+- Traditional colors
+- Print-friendly
+- High readability
+- Classic appearance
+
+CLASSIC
+-------
+- Traditional matplotlib styling
+- Standard color scheme
+- Academic/research appearance
+- Minimal styling
+- Maximum compatibility
+
+================================================================================
+                            EXPORT FORMATS
+================================================================================
+
+PNG (Portable Network Graphics)
+-------------------------------
+- Default format
+- Raster graphics
+- Configurable DPI (72-600)
+- Best for: Screen viewing, web use, presentations
+- File size: Medium
+- Quality: High at high DPI
+
+SVG (Scalable Vector Graphics)
+------------------------------
+- Vector graphics format
+- Infinite scalability
+- Small file size
+- Best for: Print, logos, scalable graphics
+- Editable in vector graphics software
+- Web-friendly
+
+PDF (Portable Document Format)
+------------------------------
+- Vector graphics format
+- Professional documents
+- Includes metadata
+- Best for: Reports, documentation, archival
+- Print-ready
+- Universal compatibility
+
+EXPORT QUALITY SETTINGS
+------------------------
+# High quality PNG (300 DPI)
+python3 eth_pivot_map.py --pair ETHUSDT --export-format png
+
+# Maximum quality PNG (600 DPI) - large file
+python3 eth_pivot_map.py --pair ETHUSDT --export-format png --config high_quality.json
+
+# Vector formats (SVG/PDF) - infinite quality
+python3 eth_pivot_map.py --pair ETHUSDT --export-format svg
+
+================================================================================
+                          PROGRAMMATIC USAGE
+================================================================================
+
+PYTHON API EXAMPLE
+-------------------
+import pandas as pd
+from eth_pivot_map import make_chart, create_default_config, fetch_ohlc
+
+# Fetch data
+df = fetch_ohlc("ETHUSDT", interval=1440)
+
+# Create configuration
+config = create_default_config(
+    pair="ETHUSDT",
+    interval=1440,
+    days=180,
+    tz_name="UTC"
+)
+
+# Customize configuration
+config.theme = "professional_dark"
+config.enabled_panels = ["price", "volume", "rsi", "macd", "stochastic"]
+config.export_format = "png"
+
+# Generate chart
+make_chart(
+    df=df,
+    days=180,
+    tz_name="UTC",
+    pair_label="ETH/USDT",
+    outfile="my_custom_chart.png",
+    config=config
+)
+
+COMPONENT USAGE
+---------------
+from indicator_engine import IndicatorEngine
+from theme_manager import ThemeManager
+from layout_manager import LayoutManager
+from render_engine import RenderEngine
+from export_manager import ExportManager
+
+# Initialize components
+theme_manager = ThemeManager("professional_dark")
+layout_manager = LayoutManager(["price", "volume", "rsi"])
+indicator_engine = IndicatorEngine(df)
+render_engine = RenderEngine(theme_manager, layout_manager)
+export_manager = ExportManager()
+
+# Add indicators
+indicator_engine.add_bollinger_bands(20, 2.0)
+indicator_engine.add_stochastic(14, 3)
+indicators = indicator_engine.calculate_all()
+
+# Generate chart
+fig = render_engine.render_chart(df, indicators, pivots, "ETHUSDT", "UTC")
+
+# Export
+export_manager.export_chart(fig, "output.png", "png")
+
+================================================================================
+                            TROUBLESHOOTING
+================================================================================
+
+COMMON ISSUES AND SOLUTIONS
+----------------------------
+
+1. "ModuleNotFoundError: No module named 'numpy'"
+   Solution: Activate virtual environment and install dependencies
+   source chart_env/bin/activate
+   pip install numpy pandas matplotlib requests pytz
+
+2. "Font family 'Arial' not found" warnings
+   Solution: These are cosmetic warnings. The chart uses DejaVu Sans as fallback.
+   Charts will render correctly. To suppress warnings, install Arial fonts.
+
+3. "No data available for pair"
+   Solution: Check if the trading pair exists on Kraken. Use correct format (e.g., ETHUSDT, not ETH-USDT)
+
+4. "Permission denied" when saving files
+   Solution: Check write permissions in the current directory or specify a different output path
+
+5. Charts appear blank or with missing indicators
+   Solution: Ensure sufficient historical data (at least 50 data points for most indicators)
+
+6. "tight_layout" warnings
+   Solution: These are cosmetic warnings and don't affect chart quality
+
+DEBUGGING TIPS
+--------------
+# Enable verbose logging
+python3 eth_pivot_map.py --pair ETHUSDT --days 30 -v
+
+# Test with legacy mode
+python3 eth_pivot_map.py --pair ETHUSDT --legacy
+
+# Use minimal panels for testing
+python3 eth_pivot_map.py --pair ETHUSDT --panels price
+
+# Check data availability
+python3 -c "from data_fetcher import fetch_ohlc_enhanced; print(len(fetch_ohlc_enhanced('ETHUSDT')))"
+
+PERFORMANCE OPTIMIZATION
+------------------------
+# Reduce data points for faster generation
+python3 eth_pivot_map.py --pair ETHUSDT --days 30
+
+# Use fewer panels
+python3 eth_pivot_map.py --pair ETHUSDT --panels price volume
+
+# Lower export quality for faster processing
+python3 eth_pivot_map.py --pair ETHUSDT --export-format png
+
+================================================================================
+                              ADVANCED USAGE
+================================================================================
+
+BATCH PROCESSING
+----------------
+# Create multiple charts with different pairs
+for pair in ETHUSDT BTCUSDT ADAUSDT; do
+    python3 eth_pivot_map.py --pair $pair --outfile ${pair}_chart.png
+done
+
+# Create charts with different timeframes
+for days in 30 60 90 180; do
+    python3 eth_pivot_map.py --pair ETHUSDT --days $days --outfile eth_${days}d.png
+done
+
+CUSTOM INDICATOR PARAMETERS
+---------------------------
+# Create custom configuration with specific indicator settings
+{
+  "pair": "ETHUSDT",
+  "bollinger_period": 21,
+  "bollinger_std": 2.5,
+  "stochastic_k": 21,
+  "stochastic_d": 5,
+  "include_fibonacci_pivots": true
+}
+
+AUTOMATED REPORTING
+-------------------
+#!/bin/bash
+# Daily chart generation script
+DATE=$(date +%Y%m%d)
+python3 eth_pivot_map.py --pair ETHUSDT --outfile daily_eth_${DATE}.png
+python3 eth_pivot_map.py --pair BTCUSDT --outfile daily_btc_${DATE}.png
+
+INTEGRATION WITH OTHER TOOLS
+-----------------------------
+# Export as SVG for further editing in Inkscape/Illustrator
+python3 eth_pivot_map.py --pair ETHUSDT --export-format svg
+
+# Export as PDF for inclusion in LaTeX documents
+python3 eth_pivot_map.py --pair ETHUSDT --export-format pdf
+
+# Generate charts for web applications
+python3 eth_pivot_map.py --pair ETHUSDT --export-format png --outfile static/charts/eth.png
+
+================================================================================
+                              TESTING
+================================================================================
+
+RUNNING TESTS
+-------------
+# Run indicator tests
+python3 test_indicator_engine_comprehensive.py
+
+# Run integration tests
+python3 test_chart_integration.py
+
+# Run export validation tests
+python3 test_export_validation.py
+
+# Run all tests
+python3 -m unittest discover -s . -p "test_*.py"
+
+TEST CHART GENERATION
+---------------------
+# Generate test chart with known data
+python3 eth_pivot_map.py --pair ETHUSDT --days 30 --outfile test_chart.png
+
+# Verify chart was created
+ls -la test_chart.png
+
+# Check file size (should be > 100KB for valid chart)
+du -h test_chart.png
+
+================================================================================
+                              SUPPORT
+================================================================================
+
+GETTING HELP
+------------
+# Show command line help
+python3 eth_pivot_map.py --help
+
+# Check system information
+python3 --version
+pip list | grep -E "(numpy|pandas|matplotlib)"
+
+# Verify data fetching
+python3 -c "from data_fetcher import fetch_ohlc_enhanced; print('Data fetch test:', len(fetch_ohlc_enhanced('ETHUSDT', interval=1440)) > 0)"
+
+COMMON COMMAND PATTERNS
+-----------------------
+# Quick daily analysis
+python3 eth_pivot_map.py --pair ETHUSDT --days 30
+
+# Weekly analysis
+python3 eth_pivot_map.py --pair ETHUSDT --days 7
+
+# Monthly analysis
+python3 eth_pivot_map.py --pair ETHUSDT --days 30
+
+# Quarterly analysis
+python3 eth_pivot_map.py --pair ETHUSDT --days 90
+
+# Yearly analysis
+python3 eth_pivot_map.py --pair ETHUSDT --days 365
+
+BEST PRACTICES
+--------------
+1. Always activate the virtual environment before running
+2. Use configuration files for repeated analysis
+3. Choose appropriate timeframes (30-180 days for most analysis)
+4. Use SVG/PDF for print materials, PNG for digital use
+5. Test with small datasets first
+6. Keep configuration files for different analysis types
+7. Use descriptive output filenames
+8. Regular updates of dependencies for security
+
+================================================================================
+                              VERSION INFO
+================================================================================
+
+Enhanced Pivot Chart System v2.0
+- Professional-grade financial charting
+- Multiple technical indicators
+- Advanced export capabilities
+- Configuration management
+- Comprehensive testing suite
+
+Dependencies:
+- Python 3.8+
+- NumPy 1.20+
+- Pandas 1.3+
+- Matplotlib 3.5+
+- Requests 2.25+
+- PyTZ 2021.1+
+
+Last Updated: August 2025
+
+================================================================================
+                                END OF GUIDE
+================================================================================
+
+For additional support or feature requests, please refer to the project
+documentation or contact the development team.
+
+Remember to always activate your virtual environment before running:
+source chart_env/bin/activate
+
+Happy charting! 📈

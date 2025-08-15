@@ -1,0 +1,16 @@
+{
+  "pair": "ETHUSDT",
+  "interval": 1440,
+  "days": 180,
+  "tz_name": "UTC",
+  "theme": "professional_dark",
+  "enabled_panels": ["price", "volume", "rsi", "macd", "stochastic"],
+  "chart_size": [14, 10],
+  "export_format": "png",
+  "export_quality": 300,
+  "bollinger_period": 20,
+  "bollinger_std": 2.0,
+  "stochastic_k": 14,
+  "stochastic_d": 3,
+  "include_fibonacci_pivots": true
+}
